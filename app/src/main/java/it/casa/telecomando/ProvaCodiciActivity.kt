@@ -32,7 +32,12 @@ class ProvaCodiciActivity : Activity() {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(16), dp(16), dp(16), dp(16))
         }
-        setContentView(ScrollView(this).apply { addView(contenitore) })
+        val radice = ScrollView(this).apply {
+            clipToPadding = false
+            addView(contenitore)
+        }
+        setContentView(radice)
+        Bordi.applica(this, radice)
         disegna()
     }
 

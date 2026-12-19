@@ -1,8 +1,9 @@
 <resources>
-    <color name="sfondo">#FF15171C</color>
-    <color name="tasto">#FF2A2E37</color>
-    <color name="tasto_premuto">#FF454B58</color>
+    <color name="sfondo">#FF0F1115</color>
+    <color name="tasto">#FF22262E</color>
+    <color name="tasto_premuto">#FF3A404C</color>
     <color name="testo">#FFF2F2F2</color>
-    <color name="rosso">#FFD84040</color>
+    <color name="testo_tenue">#FF9AA1AD</color>
+    <color name="rosso">#FFE04848</color>
     <color name="accento">#FF3D7BE0</color>
 </resources>

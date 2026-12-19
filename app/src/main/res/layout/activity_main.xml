@@ -1,99 +1,168 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/radice"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:clipToPadding="false"
     android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="14dp">
+        android:paddingStart="18dp"
+        android:paddingEnd="18dp"
+        android:paddingTop="6dp"
+        android:paddingBottom="12dp">
+
+        <!-- Intestazione -->
+        <LinearLayout style="@style/Riga" android:gravity="center_vertical">
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Samsung TV"
+                android:textColor="@color/testo_tenue"
+                android:textSize="15sp"
+                android:letterSpacing="0.05" />
+            <ImageButton
+                android:id="@+id/prova_codici"
+                style="@style/IconaPiatta"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:contentDescription="Prova codici"
+                android:src="@drawable/ic_impostazioni" />
+        </LinearLayout>
 
         <TextView
             android:id="@+id/avviso"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
             android:background="@drawable/tasto"
             android:padding="12dp"
             android:textColor="#FFFFC0C0"
             android:visibility="gone" />
 
         <!-- Accensione, sorgente, muto -->
-        <LinearLayout style="@style/Riga" android:gravity="center_vertical">
-            <Button android:id="@+id/accensione" android:layout_width="64dp" android:layout_height="64dp"
-                android:layout_margin="5dp" android:background="@drawable/tasto_rosso"
-                android:text="⏻" android:textColor="@color/testo" android:textSize="26sp" android:stateListAnimator="@null" />
-            <Button android:id="@+id/sorgente" style="@style/Tasto" android:text="Sorgente" />
-            <Button android:id="@+id/muto" style="@style/Tasto" android:text="🔇 Muto" />
-        </LinearLayout>
-
-        <!-- Volume e canali -->
-        <LinearLayout style="@style/Riga" android:layout_marginTop="10dp">
+        <LinearLayout style="@style/Riga" android:layout_marginTop="4dp" android:gravity="center_vertical">
             <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
                 android:layout_weight="1" android:orientation="vertical">
-                <Button android:id="@+id/volume_su" style="@style/Tasto" android:layout_width="match_parent"
-                    android:layout_height="64dp" android:layout_weight="0" android:text="Vol +" />
-                <Button android:id="@+id/volume_giu" style="@style/Tasto" android:layout_width="match_parent"
-                    android:layout_height="64dp" android:layout_weight="0" android:text="Vol −" />
+                <ImageButton android:id="@+id/accensione" style="@style/TastoIcona"
+                    android:layout_gravity="center_horizontal"
+                    android:background="@drawable/tasto_rosso"
+                    android:contentDescription="Accensione" android:src="@drawable/ic_power" />
+                <TextView style="@style/Etichetta" android:layout_marginTop="4dp" android:text="Accendi" />
             </LinearLayout>
             <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
                 android:layout_weight="1" android:orientation="vertical">
+                <ImageButton android:id="@+id/sorgente" style="@style/TastoIcona"
+                    android:layout_gravity="center_horizontal"
+                    android:contentDescription="Sorgente" android:src="@drawable/ic_sorgente" />
+                <TextView style="@style/Etichetta" android:layout_marginTop="4dp" android:text="Sorgente" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="vertical">
+                <ImageButton android:id="@+id/muto" style="@style/TastoIcona"
+                    android:layout_gravity="center_horizontal"
+                    android:contentDescription="Muto" android:src="@drawable/ic_muto" />
+                <TextView style="@style/Etichetta" android:layout_marginTop="4dp" android:text="Muto" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Volume, menu, canali -->
+        <LinearLayout style="@style/Riga" android:layout_marginTop="16dp" android:gravity="center_vertical">
+            <LinearLayout android:layout_width="64dp" android:layout_height="wrap_content"
+                android:background="@drawable/pillola" android:orientation="vertical" android:gravity="center_horizontal">
+                <ImageButton android:id="@+id/volume_su" style="@style/IconaPiatta" android:layout_width="64dp"
+                    android:contentDescription="Volume su" android:src="@drawable/ic_piu" />
+                <TextView style="@style/Etichetta" android:text="VOL" />
+                <ImageButton android:id="@+id/volume_giu" style="@style/IconaPiatta" android:layout_width="64dp"
+                    android:contentDescription="Volume giù" android:src="@drawable/ic_meno" />
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:layout_marginStart="10dp" android:layout_marginEnd="10dp"
+                android:orientation="vertical">
                 <Button android:id="@+id/menu" style="@style/Tasto" android:layout_width="match_parent"
-                    android:layout_height="64dp" android:layout_weight="0" android:text="Menu" />
+                    android:layout_height="40dp" android:layout_weight="0" android:layout_margin="3dp"
+                    android:textSize="15sp" android:text="Menu" />
                 <Button android:id="@+id/info" style="@style/Tasto" android:layout_width="match_parent"
-                    android:layout_height="64dp" android:layout_weight="0" android:text="Info" />
+                    android:layout_height="40dp" android:layout_weight="0" android:layout_margin="3dp"
+                    android:textSize="15sp" android:text="Info" />
+                <Button android:id="@+id/guida" style="@style/Tasto" android:layout_width="match_parent"
+                    android:layout_height="40dp" android:layout_weight="0" android:layout_margin="3dp"
+                    android:textSize="15sp" android:text="Guida" />
             </LinearLayout>
-            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
-                android:layout_weight="1" android:orientation="vertical">
-                <Button android:id="@+id/canale_su" style="@style/Tasto" android:layout_width="match_parent"
-                    android:layout_height="64dp" android:layout_weight="0" android:text="Can +" />
-                <Button android:id="@+id/canale_giu" style="@style/Tasto" android:layout_width="match_parent"
-                    android:layout_height="64dp" android:layout_weight="0" android:text="Can −" />
+
+            <LinearLayout android:layout_width="64dp" android:layout_height="wrap_content"
+                android:background="@drawable/pillola" android:orientation="vertical" android:gravity="center_horizontal">
+                <ImageButton android:id="@+id/canale_su" style="@style/IconaPiatta" android:layout_width="64dp"
+                    android:contentDescription="Canale su" android:src="@drawable/ic_su" />
+                <TextView style="@style/Etichetta" android:text="CH" />
+                <ImageButton android:id="@+id/canale_giu" style="@style/IconaPiatta" android:layout_width="64dp"
+                    android:contentDescription="Canale giù" android:src="@drawable/ic_giu" />
             </LinearLayout>
         </LinearLayout>
 
-        <!-- Frecce -->
-        <LinearLayout style="@style/Riga" android:layout_marginTop="10dp">
-            <Button android:id="@+id/indietro" style="@style/Tasto" android:text="↩ Indietro" android:textSize="15sp" />
-            <Button android:id="@+id/su" style="@style/Tasto" android:text="▲" />
-            <Button android:id="@+id/esci" style="@style/Tasto" android:text="Esci" android:textSize="15sp" />
-        </LinearLayout>
-        <LinearLayout style="@style/Riga" android:gravity="center_vertical">
-            <Button android:id="@+id/sinistra" style="@style/Tasto" android:text="◀" />
-            <FrameLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1">
-                <Button android:id="@+id/ok" android:layout_width="72dp" android:layout_height="72dp"
-                    android:layout_gravity="center" android:background="@drawable/tasto_ok"
-                    android:text="OK" android:textColor="@color/testo" android:textSize="20sp" android:stateListAnimator="@null" />
-            </FrameLayout>
-            <Button android:id="@+id/destra" style="@style/Tasto" android:text="▶" />
-        </LinearLayout>
-        <LinearLayout style="@style/Riga">
-            <Button android:id="@+id/tools" style="@style/Tasto" android:text="Tools" android:textSize="15sp" />
-            <Button android:id="@+id/giu" style="@style/Tasto" android:text="▼" />
-            <Button android:id="@+id/guida" style="@style/Tasto" android:text="Guida" android:textSize="15sp" />
+        <!-- Croce direzionale -->
+        <FrameLayout
+            android:layout_width="204dp"
+            android:layout_height="204dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/anello">
+            <ImageButton android:id="@+id/su" style="@style/IconaPiatta"
+                android:layout_gravity="top|center_horizontal" android:layout_marginTop="4dp"
+                android:contentDescription="Su" android:src="@drawable/ic_su" />
+            <ImageButton android:id="@+id/giu" style="@style/IconaPiatta"
+                android:layout_gravity="bottom|center_horizontal" android:layout_marginBottom="4dp"
+                android:contentDescription="Giù" android:src="@drawable/ic_giu" />
+            <ImageButton android:id="@+id/sinistra" style="@style/IconaPiatta"
+                android:layout_gravity="start|center_vertical" android:layout_marginStart="4dp"
+                android:contentDescription="Sinistra" android:src="@drawable/ic_sinistra" />
+            <ImageButton android:id="@+id/destra" style="@style/IconaPiatta"
+                android:layout_gravity="end|center_vertical" android:layout_marginEnd="4dp"
+                android:contentDescription="Destra" android:src="@drawable/ic_destra" />
+            <Button android:id="@+id/ok" android:layout_width="76dp" android:layout_height="76dp"
+                android:layout_gravity="center" android:background="@drawable/tasto_ok"
+                android:stateListAnimator="@null" android:text="OK"
+                android:textColor="@color/testo" android:textSize="18sp" android:textStyle="bold" />
+        </FrameLayout>
+
+        <!-- Indietro, tools, esci -->
+        <LinearLayout style="@style/Riga" android:layout_marginTop="14dp">
+            <Button android:id="@+id/indietro" style="@style/Tasto" android:textSize="15sp"
+                android:drawableStart="@drawable/ic_indietro" android:paddingStart="14dp" android:paddingEnd="14dp"
+                android:text="Indietro" />
+            <Button android:id="@+id/tools" style="@style/Tasto" android:textSize="15sp" android:text="Tools" />
+            <Button android:id="@+id/esci" style="@style/Tasto" android:textSize="15sp"
+                android:drawableStart="@drawable/ic_esci" android:paddingStart="14dp" android:paddingEnd="14dp"
+                android:text="Esci" />
         </LinearLayout>
 
         <!-- Tastierino numerico -->
-        <LinearLayout style="@style/Riga" android:layout_marginTop="10dp">
-            <Button android:id="@+id/n1" style="@style/Tasto" android:text="1" />
-            <Button android:id="@+id/n2" style="@style/Tasto" android:text="2" />
-            <Button android:id="@+id/n3" style="@style/Tasto" android:text="3" />
+        <LinearLayout style="@style/Riga" android:layout_marginTop="12dp">
+            <Button android:id="@+id/n1" style="@style/Tasto" android:layout_height="46dp" android:text="1" />
+            <Button android:id="@+id/n2" style="@style/Tasto" android:layout_height="46dp" android:text="2" />
+            <Button android:id="@+id/n3" style="@style/Tasto" android:layout_height="46dp" android:text="3" />
         </LinearLayout>
         <LinearLayout style="@style/Riga">
-            <Button android:id="@+id/n4" style="@style/Tasto" android:text="4" />
-            <Button android:id="@+id/n5" style="@style/Tasto" android:text="5" />
-            <Button android:id="@+id/n6" style="@style/Tasto" android:text="6" />
+            <Button android:id="@+id/n4" style="@style/Tasto" android:layout_height="46dp" android:text="4" />
+            <Button android:id="@+id/n5" style="@style/Tasto" android:layout_height="46dp" android:text="5" />
+            <Button android:id="@+id/n6" style="@style/Tasto" android:layout_height="46dp" android:text="6" />
         </LinearLayout>
         <LinearLayout style="@style/Riga">
-            <Button android:id="@+id/n7" style="@style/Tasto" android:text="7" />
-            <Button android:id="@+id/n8" style="@style/Tasto" android:text="8" />
-            <Button android:id="@+id/n9" style="@style/Tasto" android:text="9" />
+            <Button android:id="@+id/n7" style="@style/Tasto" android:layout_height="46dp" android:text="7" />
+            <Button android:id="@+id/n8" style="@style/Tasto" android:layout_height="46dp" android:text="8" />
+            <Button android:id="@+id/n9" style="@style/Tasto" android:layout_height="46dp" android:text="9" />
         </LinearLayout>
         <LinearLayout style="@style/Riga">
-            <Button android:id="@+id/prova_codici" style="@style/Tasto" android:text="⚙" android:textSize="22sp" />
-            <Button android:id="@+id/n0" style="@style/Tasto" android:text="0" />
-            <Button android:id="@+id/precedente" style="@style/Tasto" android:text="Prec" android:textSize="15sp" />
+            <Button android:id="@+id/precedente" style="@style/Tasto" android:layout_height="46dp"
+                android:textSize="14sp" android:text="Prec" />
+            <Button android:id="@+id/n0" style="@style/Tasto" android:layout_height="46dp" android:text="0" />
+            <View android:layout_width="0dp" android:layout_height="46dp" android:layout_weight="1"
+                android:layout_margin="6dp" />
         </LinearLayout>
     </LinearLayout>
 </ScrollView>
