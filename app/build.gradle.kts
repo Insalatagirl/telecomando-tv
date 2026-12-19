@@ -15,23 +15,21 @@ android {
         versionName = "0.1." + (System.getenv("GITHUB_RUN_NUMBER") ?: "0")
     }
 
+    // Chiave di firma fissa (non segreta): serve solo perché gli aggiornamenti
+    // si installino sopra la versione precedente senza disinstallare.
     signingConfigs {
-        create("release") {
-            val ks = System.getenv("KEYSTORE_FILE")
-            if (ks != null) {
-                storeFile = file(ks)
-                storePassword = System.getenv("KEYSTORE_PASSWORD")
-                keyAlias = "telecomando"
-                keyPassword = System.getenv("KEYSTORE_PASSWORD")
-            }
+        create("casa") {
+            storeFile = file("firma-telecomando.keystore")
+            storePassword = "android"
+            keyAlias = "telecomando"
+            keyPassword = "android"
         }
     }
 
     buildTypes {
         release {
             isMinifyEnabled = false
-            signingConfig = if (System.getenv("KEYSTORE_FILE") != null)
-                signingConfigs.getByName("release") else signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("casa")
         }
     }
 
