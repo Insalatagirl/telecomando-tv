@@ -33,7 +33,6 @@ class ProvaCodiciActivity : Activity() {
             setPadding(dp(16), dp(16), dp(16), dp(16))
         }
         val radice = ScrollView(this).apply {
-            clipToPadding = false
             addView(contenitore)
         }
         setContentView(radice)
